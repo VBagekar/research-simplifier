@@ -1,0 +1,13 @@
+# ML models
+*.onnx
+*.wasm
+models/
+extension/models/
+webapp/models/
+webapp/libs/onnx/
+
+# environment
+node_modules/
+venv/
+__pycache__/
+*.pyc

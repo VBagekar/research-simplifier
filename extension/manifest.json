@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Research Paper Simplifier",
+  "version": "1.0",
+  "description": "Simplifies research papers into easy summaries",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "sidePanel"
+  ],
+
+  "host_permissions": [
+    "<all_urls>",
+    "https://arxiv.org/*",
+    "https://*.arxiv.org/*"
+  ],
+
+  "action": {
+    "default_title": "Research Assistant"
+  },
+
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+
+  "background": {
+    "service_worker": "scripts/background.js",
+    "type": "module"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+  "libs/pdf.worker.mjs",
+  "libs/pdf.mjs",
+  "libs/transformers/transformers.min.js",
+  "scripts/localNLP.js",
+  "scripts/summarizer.js",
+  "models/all-MiniLM-L6-v2/*"
+],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scripts/content.js"]
+    }
+  ]
+}
